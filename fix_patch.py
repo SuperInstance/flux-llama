@@ -32,7 +32,8 @@ static float cosine_sim(BytecodeEmbedding* a, BytecodeEmbedding* b) {
     return dot / (sqrtf(mag_a) * sqrtf(mag_b) + 1e-8f);
 }
 '''
-content = content.replace('int main(void) {', cosine_func + '\nint main(void) {')
+if "static float cosine_sim(" not in content:
+    content = content.replace('int main(void) {', cosine_func + '\nint main(void) {')
 content = content.replace('cosine_similarity(&emb_cons, &emb_creat)', 'cosine_sim(&emb_cons, &emb_creat)')
 content = content.replace('cosine_similarity(&emb_cons, &emb_pen)', 'cosine_sim(&emb_cons, &emb_pen)')
 content = content.replace('cosine_similarity(&emb_creat, &emb_pen)', 'cosine_sim(&emb_creat, &emb_pen)')
